@@ -131,8 +131,9 @@ function makeAxiosInstance({
       applyOmitConnectionToAxiosConfig(config);
     }
 
-    // Add cookies to request if available and not disabled
-    if (!disableCookies) {
+    // Add cookies to request if available and not disabled.
+    // A Cookie header that is already set was merged with the jar by the caller, so keep it.
+    if (!disableCookies && !config.headers.get('cookie')) {
       const cookieString = getCookieStringForUrl(config.url);
       if (cookieString && typeof cookieString === 'string' && cookieString.length) {
         config.headers['cookie'] = cookieString;
